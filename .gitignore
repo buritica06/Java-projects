@@ -1,0 +1,18 @@
+# Lo que Java genera al compilar
+*.class
+build/
+dist/
+
+# Configuración personal de cada editor
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
