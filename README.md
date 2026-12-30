@@ -80,7 +80,7 @@ java ProbadorRectangulo
 
 ## Si quieres usar o mejorar el código
 
-Puedes copiarlo y adaptarlo para tus propios ejercicios. Si encuentras un error o tienes una duda, cuéntamelo en la pestaña [Issues](https://github.com/buritica06/Java-projects/issues).
+Puedes copiarlo, cambiarlo y compartirlo gratis. Solo conserva el aviso con mi nombre que está en la [licencia MIT](LICENSE). Si encuentras un error o tienes una duda, cuéntamelo en la pestaña [Issues](https://github.com/buritica06/Java-projects/issues).
 
 Si es para una tarea, intenta resolverla primero por tu cuenta y usa esto para comparar. Así se aprende mucho más.
 
