@@ -1,20 +1,30 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /**
+ * Calculadora con ventana, hecha con el diseñador visual de NetBeans.
  *
- * @author estudiante
+ * NetBeans genera el código entre las marcas GEN-BEGIN y GEN-END a partir de
+ * Calculadora.form. Esa parte no se edita a mano.
+ *
+ * @author Ricardo Buriticá
  */
 public class Calculadora extends javax.swing.JFrame {
 
-    /**
-     * Creates new form Calculadora
-     */
+    // Operación que espera el segundo número. Vacía cuando no hay ninguna.
+    private String operacion = "";
+
+    // Primer número de la operación. En 20 + 5, aquí se guarda el 20.
+    private double memoria = 0;
+
+    // Indica que el próximo dígito empieza un número nuevo.
+    private boolean empezarNumero = true;
+
+    // Indica que se acaba de elegir una operación y falta el segundo número.
+    private boolean faltaSegundo = false;
+
     public Calculadora() {
         initComponents();
+        setTitle("Calculadora");
+        setLocationRelativeTo(null);
+        activarTeclado();
     }
 
     /**
@@ -396,324 +406,308 @@ public class Calculadora extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void pantallaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pantallaActionPerformed
-        // TODO add your handling code here:
+        // NetBeans necesita este método, aunque aquí no hace nada.
     }//GEN-LAST:event_pantallaActionPerformed
 
     private void Boton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton1ActionPerformed
-
-// TODO add your handling code here:
-        if (pantalla.getText().equals("0")) { //verificar que dos string sean iguales
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "1";
-        pantalla.setText(m);
-
+        escribirDigito("1");
     }//GEN-LAST:event_Boton1ActionPerformed
 
     private void Boton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton2ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "2";
-        pantalla.setText(m);
+        escribirDigito("2");
     }//GEN-LAST:event_Boton2ActionPerformed
 
     private void Boton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton3ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "3";
-        pantalla.setText(m);
+        escribirDigito("3");
     }//GEN-LAST:event_Boton3ActionPerformed
 
     private void Boton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton4ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "4";
-        pantalla.setText(m);
+        escribirDigito("4");
     }//GEN-LAST:event_Boton4ActionPerformed
 
     private void Boton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton5ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "5";
-        pantalla.setText(m);
+        escribirDigito("5");
     }//GEN-LAST:event_Boton5ActionPerformed
 
     private void Boton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton6ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "6";
-        pantalla.setText(m);
+        escribirDigito("6");
     }//GEN-LAST:event_Boton6ActionPerformed
 
     private void Boton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton7ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "7";
-        pantalla.setText(m);
+        escribirDigito("7");
     }//GEN-LAST:event_Boton7ActionPerformed
 
     private void Boton8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton8ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "8";
-        pantalla.setText(m);
+        escribirDigito("8");
     }//GEN-LAST:event_Boton8ActionPerformed
 
     private void Boton9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Boton9ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        }
-        m = pantalla.getText() + "9";
-        pantalla.setText(m);
+        escribirDigito("9");
     }//GEN-LAST:event_Boton9ActionPerformed
 
     private void BotonmasmenosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonmasmenosActionPerformed
-        // TODO add your handling code here:
-        double valor = Double.parseDouble(pantalla.getText());
-        int valorint = (int) valor;
-        double restados = valor - valorint;
-        if (restados == 0) {
-            valorint = valorint * -1;
-            pantalla.setText(String.valueOf(valorint));
-        } else {
-            valor = valor * -1;
-            pantalla.setText(String.valueOf(valor));
-        }
-
-
+        escribir(darFormato(-leerPantalla()), empezarNumero);
     }//GEN-LAST:event_BotonmasmenosActionPerformed
 
     private void BotonceroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonceroActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().equals("0")) {
-            pantalla.setText("");
-        } else {
-            m = pantalla.getText() + "0";
-        }
-        pantalla.setText(m);
+        escribirDigito("0");
     }//GEN-LAST:event_BotonceroActionPerformed
 
     private void BotoncActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotoncActionPerformed
-        // TODO add your handling code here:
-
-        pantalla.setText("0");
-
+        reiniciar();
     }//GEN-LAST:event_BotoncActionPerformed
 
     private void Botoncoma1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Botoncoma1ActionPerformed
-        // TODO add your handling code here:
-        String cadena;
-        cadena = pantalla.getText();
-
-        if (cadena.length() <= 0) {
-            pantalla.setText("0.");
-
-        } else {
-            if (!existe_punto(pantalla.getText())) {
-                pantalla.setText(pantalla.getText() + ".");
-
-            }
-        }
+        escribirComa();
     }//GEN-LAST:event_Botoncoma1ActionPerformed
 
     private void BotonRaizActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonRaizActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "sqrt";
-        pantalla.setText(m);
+        mostrarResultado(Math.sqrt(leerPantalla()));
     }//GEN-LAST:event_BotonRaizActionPerformed
 
     private void Botonigual1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Botonigual1ActionPerformed
-        // TODO add your handling code here:
-        double res = 0;
-        int resint = (int) res;
-        int res_b = 0;
-
-        //equals se usa para comparar dos string
-        if (op.equals("+")) {
-            res = memoria + Double.parseDouble(pantalla.getText());
-
-            resint = (int) res;
-        } else if (op.equals("-")) {
-            res = memoria - Double.parseDouble(pantalla.getText());
-
-            resint = (int) res;
-        } else if (op.equals("*")) {
-            res = memoria * Double.parseDouble(pantalla.getText());
-            resint = (int) res;
-        } else if (op.equals("/")) {
-            res = memoria / Double.parseDouble(pantalla.getText());
-            resint = (int) res;
-        } else if (op.equals("sqrt")) {
-            res = Math.sqrt(Double.parseDouble(pantalla.getText()));
-            resint = (int) res;
-        } else if (op.equals("1/x")) {
-            res = 1 / (Double.parseDouble(pantalla.getText()));
-            resint = (int) res;
-        } else if (op.equals("x^3")) {
-            res = Math.pow(Double.parseDouble(pantalla.getText()), 3);
-            resint = (int) res;
-        } else if (op.equals("x^2")) {
-            res = Math.pow(Double.parseDouble(pantalla.getText()), 2);
-            resint = (int) res;
-        } else if (op.equals("%")) {
-            res = (memoria / 100) * Double.parseDouble(pantalla.getText());
-
-            resint = (int) res;
-        }
-
-        //se usa para sacar la parte entera del numero en double
-        long iPart = (long) res;
-        double restpart = res - iPart;
-        if (restpart != 0) {
-            pantalla.setText(String.valueOf(res));
-        } else {
-            pantalla.setText(String.valueOf(resint));
-        }
-
-
+        resolver();
     }//GEN-LAST:event_Botonigual1ActionPerformed
 
     private void BotonrestaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonrestaActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "-";
-        m = "";
-        pantalla.setText(m);
+        elegirOperacion("-");
     }//GEN-LAST:event_BotonrestaActionPerformed
 
     private void BotonmultipliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonmultipliActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "*";
-        m = "";
-        pantalla.setText(m);
+        elegirOperacion("*");
     }//GEN-LAST:event_BotonmultipliActionPerformed
 
     private void BotondivisionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotondivisionActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "/";
-        m = "";
-        pantalla.setText(m);
+        elegirOperacion("/");
     }//GEN-LAST:event_BotondivisionActionPerformed
 
     private void Botonsuma1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Botonsuma1ActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "+";
-        m = "";
-        pantalla.setText(m);
+        elegirOperacion("+");
     }//GEN-LAST:event_Botonsuma1ActionPerformed
 
     private void Botonx3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Botonx3ActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "x^3";
-        pantalla.setText(m);
+        mostrarResultado(Math.pow(leerPantalla(), 3));
     }//GEN-LAST:event_Botonx3ActionPerformed
 
     private void BotonUnoEntreX1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonUnoEntreX1ActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "1/x";
-        pantalla.setText(m);
+        mostrarResultado(1 / leerPantalla());
     }//GEN-LAST:event_BotonUnoEntreX1ActionPerformed
 
     private void BotonPorcentajeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonPorcentajeActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "%";
-        m = "";
-        pantalla.setText(m);
+        elegirOperacion("%");
     }//GEN-LAST:event_BotonPorcentajeActionPerformed
 
     private void Botonx4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Botonx4ActionPerformed
-        // TODO add your handling code here:
-        memoria = Double.parseDouble(pantalla.getText());
-        op = "x^2";
-        pantalla.setText(m);
+        mostrarResultado(Math.pow(leerPantalla(), 2));
     }//GEN-LAST:event_Botonx4ActionPerformed
 
     private void BotonBorrar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonBorrar1ActionPerformed
-        // TODO add your handling code here:
-        if (pantalla.getText().length() != 0) {
-            pantalla.setText(pantalla.getText().substring(0, pantalla.getText().length() - 1));
-        }
+        borrarUltimo();
     }//GEN-LAST:event_BotonBorrar1ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // TODO add your handling code here:
+        // NetBeans necesita este método, aunque aquí no hace nada.
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void BotonUnoEntreX2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonUnoEntreX2ActionPerformed
-        // TODO add your handling code here:
+        // NetBeans necesita este método, aunque aquí no hace nada.
     }//GEN-LAST:event_BotonUnoEntreX2ActionPerformed
 
     private void BotonbinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonbinActionPerformed
-        // TODO add your handling code here:
-        String binario = "";
-        double res = 0;
-        op = "bin";
-        pantalla.setText(m);
-        if (op.equals("bin")) {
-            res = Double.parseDouble(pantalla.getText());
-            if (res > 0) {
-                while (res > 0) {
-                    if (res % 2 == 0) {
-                        binario = "0" + binario;
-                    } else {
-                        binario = "1" + binario;
-                    }
-                    res = (int) res / 2;
-                }
-            } else if (res == 0) {
-                binario = "0";
-
-            } else {
-                binario = "No se pudo convertir el numero. Ingrese solo numeros positivos";
-            }
-            pantalla.setText(binario);
+        double numero = leerPantalla();
+        // Un double guarda enteros exactos hasta 2^53. De ahí en adelante redondea.
+        if (numero < 0 || numero > Math.pow(2, 53) || numero != Math.floor(numero)) {
+            avisar("Solo se pueden convertir números enteros positivos.");
+            return;
         }
+        escribir(decimalABinario((long) numero), true);
     }//GEN-LAST:event_BotonbinActionPerformed
 
     private void BotondecActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotondecActionPerformed
-        // TODO add your handling code here:
-        op = "dec";
-        pantalla.setText(m);
-        if (op.equals("dec")) {
-        int res;
-        res = Integer.parseInt(pantalla.getText());
-        binaryToDecimal(res);
-        pantalla.setText(String.valueOf(res));
+        String texto = pantalla.getText();
+        // La expresión [01]{1,54} significa: de 1 a 54 caracteres, todos 0 o 1.
+        if (!texto.matches("[01]{1,54}")) {
+            avisar("Escriba un número binario: solo ceros y unos, máximo 54.");
+            return;
         }
-        
+        escribir(String.valueOf(binarioADecimal(texto)), true);
     }//GEN-LAST:event_BotondecActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
+    // ---------- Teclado ----------
+
+    // La calculadora también se puede usar con el teclado.
+    private void activarTeclado() {
+        // Todo lo que se escribe pasa por presionarTecla, así en la pantalla
+        // siempre hay un número. Los botones no reciben el foco para que
+        // el teclado siga funcionando después de hacer clic.
+        pantalla.setEditable(false);
+        for (java.awt.Component componente : getContentPane().getComponents()) {
+            componente.setFocusable(componente == pantalla);
+        }
+        pantalla.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent evento) {
+                presionarTecla(evento.getKeyChar());
+            }
+        });
+    }
+
+    private void presionarTecla(char tecla) {
+        if (tecla >= '0' && tecla <= '9') {
+            escribirDigito(String.valueOf(tecla));
+        } else if (tecla == ',' || tecla == '.') {
+            escribirComa();
+        } else if (tecla == '+' || tecla == '-' || tecla == '*' || tecla == '/' || tecla == '%') {
+            elegirOperacion(String.valueOf(tecla));
+        } else if (tecla == '=' || tecla == '\n') {
+            resolver();
+        } else if (tecla == '\b') { // Tecla de borrar
+            borrarUltimo();
+        } else if (tecla == 'c') {
+            reiniciar();
+        }
+    }
+
+    // ---------- Pantalla ----------
+
+    private double leerPantalla() {
+        return Double.parseDouble(pantalla.getText());
+    }
+
+    // Todos los cambios de la pantalla pasan por aquí.
+    private void escribir(String texto, boolean terminado) {
+        pantalla.setText(texto);
+        empezarNumero = terminado;
+        faltaSegundo = false;
+    }
+
+    private void escribirDigito(String digito) {
+        if (empezarNumero || pantalla.getText().equals("0")) {
+            escribir(digito, false);
+        } else {
+            escribir(pantalla.getText() + digito, false);
+        }
+    }
+
+    private void escribirComa() {
+        if (empezarNumero) {
+            escribir("0.", false);
+        } else if (!pantalla.getText().contains(".")) {
+            escribir(pantalla.getText() + ".", false);
+        }
+    }
+
+    private void borrarUltimo() {
+        String texto = pantalla.getText();
+        // Un resultado se borra completo. También si solo queda un dígito, con o sin signo.
+        if (empezarNumero || texto.length() == 1 || (texto.length() == 2 && texto.startsWith("-"))) {
+            escribir("0", false);
+        } else {
+            escribir(texto.substring(0, texto.length() - 1), false);
+        }
+    }
+
+    // Devuelve false si la operación no tiene resultado.
+    private boolean mostrarResultado(double resultado) {
+        // Pasa al dividir entre cero o al sacar la raíz de un número negativo.
+        if (Double.isNaN(resultado) || Double.isInfinite(resultado)) {
+            reiniciar();
+            avisar("Esa operación no tiene resultado.");
+            return false;
+        }
+        escribir(darFormato(resultado), true);
+        return true;
+    }
+
+    private void reiniciar() {
+        operacion = "";
+        memoria = 0;
+        escribir("0", true);
+    }
+
+    private void avisar(String mensaje) {
+        javax.swing.JOptionPane.showMessageDialog(this, mensaje);
+    }
+
+    // ---------- Operaciones ----------
+
+    private void elegirOperacion(String nueva) {
+        // Al encadenar, como en 2 + 3 + 4, primero se resuelve lo pendiente.
+        // Si solo se cambia de opinión, como en 2 + *, se queda la última elegida.
+        if (!faltaSegundo && !resolver()) {
+            return;
+        }
+        memoria = leerPantalla();
+        operacion = nueva;
+        empezarNumero = true;
+        faltaSegundo = true;
+    }
+
+    // Devuelve false si la operación pendiente no tenía resultado.
+    private boolean resolver() {
+        if (operacion.isEmpty()) {
+            return true;
+        }
+        double resultado = calcular(memoria, operacion, leerPantalla());
+        operacion = "";
+        return mostrarResultado(resultado);
+    }
+
+    static double calcular(double a, String operacion, double b) {
+        switch (operacion) {
+            case "+":
+                return a + b;
+            case "-":
+                return a - b;
+            case "*":
+                return a * b;
+            case "/":
+                return a / b;
+            case "%":
+                // 20 % 50 se lee "el 20 por ciento de 50".
+                return a / 100 * b;
+            default:
+                throw new IllegalArgumentException("Operación desconocida: " + operacion);
+        }
+    }
+
+    // Deja 15 cifras para que 0.1 + 0.2 muestre 0.3 y no 0.30000000000000004.
+    static String darFormato(double numero) {
+        java.math.BigDecimal redondeado = new java.math.BigDecimal(numero)
+                .round(new java.math.MathContext(15))
+                .stripTrailingZeros();
+        double tamano = Math.abs(numero);
+        if (tamano != 0 && (tamano < 1e-9 || tamano >= 1e16)) {
+            return redondeado.toString(); // Notación científica, como 1E+20.
+        }
+        return redondeado.toPlainString();
+    }
+
+    // Se divide entre 2 una y otra vez. Los residuos, de abajo hacia arriba,
+    // forman el número binario.
+    static String decimalABinario(long numero) {
+        if (numero == 0) {
+            return "0";
+        }
+        String binario = "";
+        while (numero > 0) {
+            binario = (numero % 2) + binario;
+            numero = numero / 2;
+        }
+        return binario;
+    }
+
+    // De izquierda a derecha: se duplica lo que se lleva y se suma el dígito.
+    static long binarioADecimal(String binario) {
+        long decimal = 0;
+        for (int i = 0; i < binario.length(); i++) {
+            decimal = decimal * 2 + (binario.charAt(i) - '0');
+        }
+        return decimal;
+    }
+
+    public static void main(String[] args) {
+        // Usa el estilo visual Nimbus. Si no está disponible, queda el normal de Java.
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -721,66 +715,12 @@ public class Calculadora extends javax.swing.JFrame {
                     break;
                 }
             }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Calculadora.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Calculadora.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Calculadora.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Calculadora.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new Calculadora().setVisible(true);
-            }
-        });
-    }
-    String op = "n";
-    String m = "";
-    double memoria = 0;
-
-//Metodo para verificar que si hay un punto en la pantalla
-    public static boolean existe_punto(String cadena) {
-        boolean resultado;
-        resultado = false;
-
-        for (int i = 0; i < cadena.length(); i++) {
-            if (cadena.substring(i, i + 1).equals(".")) {
-                resultado = true;
-                break;
-
-            }
-
-        }
-        return resultado;
-
-    }
-
-    public static int binaryToDecimal(int number) {
-        int decimal = 0;
-        int binary = number;
-        int power = 0;
-        
-        while (binary != 0) {
-
-            int lastDigit = binary % 10;
-
-            decimal += lastDigit * Math.pow(2, power);
-
-            power++;
-
-            binary = binary / 10;
-
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException e) {
+            System.err.println("No se pudo usar Nimbus: " + e.getMessage());
         }
 
-        return decimal;
-
+        java.awt.EventQueue.invokeLater(() -> new Calculadora().setVisible(true));
     }
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Boton1;
