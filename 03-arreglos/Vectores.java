@@ -1,110 +1,121 @@
-/*
-arreglos unidimensionales se denominan vertores
-arreglo es una coleccion de elementos de un mismo tipo.
-un vector en java es un objeto que tienen tamaño 
-llenar,mostrar,hallar promedio y mayor
+import javax.swing.JOptionPane;
+
+/**
+ * Un arreglo es una colección de elementos del mismo tipo.
+ * Cuando tiene una sola dimensión se le llama vector.
+ *
+ * El programa llena tres vectores y, de cada uno, muestra el promedio,
+ * el mayor, cuántos pares tiene y cuánto suman sus impares.
+ *
+ * @author Ricardo Buriticá
  */
-// escribir dos metodos
-//1. Devuelva la cantidad de # pares de que hay en el vector
-//2.Hallar la sumatoria de los elementso impares del vector
-package javaapplication1;
-
-import javax.swing.*;
-
-public class metodo_ejercicio {
+public class Vectores {
 
     public static void main(String[] args) {
-
-        int a[]; // el vector es un objeto
+        // Primera forma: se declara y después se crea.
+        int[] a;
         a = new int[2];
-        int b[] = new int[2]; // segunda forma de crear un vector
-        int tam = Integer.parseInt(JOptionPane.showInputDialog("Diga el tamaño del vector: "));
-        int c[] = new int[tam]; // tercera forma de crear un vector preguntale al usuario
-        leerVector(a);         // leer y mostrar no devuelven valor (void)
-        leerVector(b);
-        leerVector(c);
-        mostrarVector(a);
-        mostrarVector(b);
-        mostrarVector(c);
-        leerpares(a);
-        leerpares(b);
-        leerpares(c);
-        leerimpares(a);
-        leerimpares(b);
-        leerimpares(c);
-        JOptionPane.showMessageDialog(null, "El promedio de A es: " + proVector(a) + "\nEl promedio de B es: " + proVector(b) + "\n El promedio de C es: " + proVector(c));
-        JOptionPane.showMessageDialog(null, "El mayor de A es: " + mayorVector(a) + "\nEl mayor de B es: " + mayorVector(b) + "\nEl mayor de C es: " + mayorVector(c));
-        JOptionPane.showMessageDialog(null, "Los pares de A son: " + leerpares(a) + "\nLos pares de B es: " + leerpares(b) + "\nLos pares  de C es: " + leerpares(c));
-        JOptionPane.showMessageDialog(null, "Los impares de A son: " + leerimpares(a) + "\nLos impares de B es: " + leerimpares(b) + "\nLos impares  de C es: " + leerimpares(c));
 
+        // Segunda forma: se declara y se crea en la misma línea.
+        int[] b = new int[2];
+
+        // Tercera forma: el usuario decide el tamaño.
+        int tamano = pedirEntero("¿De qué tamaño será el vector C?");
+        while (tamano < 1 || tamano > 20) {
+            tamano = pedirEntero("El tamaño debe estar entre 1 y 20. ¿De qué tamaño será el vector C?");
+        }
+        int[] c = new int[tamano];
+
+        leerVector("A", a);
+        leerVector("B", b);
+        leerVector("C", c);
+
+        mostrarResumen("A", a);
+        mostrarResumen("B", b);
+        mostrarResumen("C", c);
     }
 
-    static void leerVector(int x[]) {
-        for (int i = 0; i < x.length; i++) {
-            x[i] = Integer.parseInt(JOptionPane.showInputDialog("Ingrese elemento: "));
-
+    // Llena el vector. No devuelve nada (void) porque cambia el vector que recibe.
+    static void leerVector(String nombre, int[] vector) {
+        for (int i = 0; i < vector.length; i++) {
+            vector[i] = pedirEntero("Vector " + nombre + ": ingrese el elemento "
+                    + (i + 1) + " de " + vector.length);
         }
     }
 
-    static void mostrarVector(int x[]) {
-        String m = "V=[";
-        for (int i = 0; i < x.length; i++) {
-            m = m + x[i] + ",";
-        }
-        m = m + "J";
-        JOptionPane.showMessageDialog(null, m);
+    static void mostrarResumen(String nombre, int[] vector) {
+        JOptionPane.showMessageDialog(null,
+                nombre + " = " + convertirATexto(vector)
+                + "\nPromedio: " + calcularPromedio(vector)
+                + "\nMayor: " + buscarMayor(vector)
+                + "\nCantidad de pares: " + contarPares(vector)
+                + "\nSuma de los impares: " + sumarImpares(vector));
     }
 
-    static double proVector(int a[]) {
-        double sum = 0, pro = 0;
-        for (int i = 0; i < a.length; i++) {
-            sum = sum + a[i];
-
+    static String convertirATexto(int[] vector) {
+        String texto = "[";
+        for (int i = 0; i < vector.length; i++) {
+            if (i > 0) {
+                texto += ", ";
+            }
+            texto += vector[i];
         }
-        pro = sum / a.length;
-        return pro;
+        return texto + "]";
     }
 
-    static double mayorVector(int x[]) {
+    static double calcularPromedio(int[] vector) {
+        double suma = 0;
+        for (int i = 0; i < vector.length; i++) {
+            suma += vector[i];
+        }
+        return suma / vector.length;
+    }
 
-        int may = x[0];
-        for (int i = 0; i < x.length; i++) {
-            if (may < x[i]) {
-                may = x[i];
+    // Se empieza con el primero y se cambia cada vez que aparece uno más grande.
+    static int buscarMayor(int[] vector) {
+        int mayor = vector[0];
+        for (int i = 1; i < vector.length; i++) {
+            if (vector[i] > mayor) {
+                mayor = vector[i];
             }
         }
-        return may;
+        return mayor;
     }
 
-    static double leerpares(int h[]) {
-        int par = 0;
-        for (int i = 0; i < h.length; i++) {
-
-            if (h[i] % 2 == 0) {
-                par = par + 1;
-
+    // Un número es par cuando al dividirlo entre 2 no sobra nada.
+    static int contarPares(int[] vector) {
+        int pares = 0;
+        for (int i = 0; i < vector.length; i++) {
+            if (vector[i] % 2 == 0) {
+                pares++;
             }
-
         }
-        return par;
-
+        return pares;
     }
 
-    static double leerimpares(int r[]) {
-        int impares = 0;
-        int pares_2 = 0;
-        for (int i = 0; i < r.length; i++) {
-
-            if (r[i] % 2 == 0) {
-                pares_2 = pares_2 + 1;
-            } else {
-                impares = impares + r[i];
+    static long sumarImpares(int[] vector) {
+        long suma = 0;
+        for (int i = 0; i < vector.length; i++) {
+            if (vector[i] % 2 != 0) {
+                suma += vector[i];
             }
-
         }
-
-        return impares;
-
+        return suma;
     }
 
+    // Pide un número entero y vuelve a preguntar si lo que escriben no sirve.
+    // Si cancelan, el programa termina.
+    static int pedirEntero(String mensaje) {
+        while (true) {
+            String texto = JOptionPane.showInputDialog(mensaje);
+            if (texto == null) {
+                System.exit(0);
+            }
+            try {
+                return Integer.parseInt(texto.trim());
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "Escriba un número entero, por ejemplo 12.");
+            }
+        }
+    }
 }
