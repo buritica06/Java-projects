@@ -1,61 +1,50 @@
- /*1. un obrero si trabaja 40 horas o menos se le pagara, a quincelmil pesos por hora,pero si trabaja mas de cuarenta horas  se le pagara 15 mil por cada hora de las primeras 
-   , y veinte mil por cada hora extra* hallar el total a pagar 
- 
- 
-*/
 import javax.swing.JOptionPane;
-public class Parcial_PrimerCorte {
-
-    
-    public static void main (String [] arg){
-       double horas_semanal,horas_extra,salario_semanal=0;
-        horas_semanal = Double.parseDouble(JOptionPane.showInputDialog("Digite horas semanales trabajadas: "));
-        horas_extra = Double.parseDouble(JOptionPane.showInputDialog("Digite horas extras trabajadass: "));
-       
-       
-       
-        if(horas_semanal>40){
-         salario_semanal = horas_semanal*15000 + horas_extra*20000;
-        JOptionPane.showMessageDialog(null," Esta semana usted gano " +salario_semanal);   
-       }
-        
-        else{
-        salario_semanal = horas_semanal*15000;    
-        JOptionPane.showMessageDialog(null," Esta semana usted gano " +salario_semanal);
-    } 
-
-
-/*
- -En una reunion familiar hay hombres mujeres y niños, lea el numero de hombres mujeres y niños y diga el porcentaje de hombres mujeres y niños que hay en la reunion
- */
 
 /**
+ * Calcula cuánto gana un obrero en la semana.
+ * Las primeras 40 horas se pagan a $15.000 y cada hora extra, a $20.000.
  *
- * @author estudiante
+ * @author Ricardo Buriticá
  */
-import javax.swing.JOptionPane;
-public class Segundo_ejercio {
-    public static void main (String [] arg){
-    double nHombres,Nmujeres,Nniños,porH,porM,porN,Npersonas=0;
-    nHombres = Double.parseDouble(JOptionPane.showInputDialog("Digite numero de hombres: "));
-    Nmujeres = Double.parseDouble(JOptionPane.showInputDialog("Digite numero de mujeres: "));
-    Nniños = Double.parseDouble(JOptionPane.showInputDialog("Digite numero de niños: "));
-    
-    Npersonas = nHombres+Nmujeres+Nniños;
-    porH = (nHombres/Npersonas)*100;
-    porM = (Nmujeres/Npersonas)*100;
-    porN = (Nniños/Npersonas)*100;
-    
-   
- JOptionPane.showMessageDialog(null," El porcentaje de hombres es: " +porH);
- JOptionPane.showMessageDialog(null," El porcentaje de mujeres es: " +porM);
-JOptionPane.showMessageDialog(null," El porcentaje de niños es " +porN);  
-    
-   
-     
-        
-        
-        
-        
+public class SalarioSemanal {
+
+    static final double HORAS_NORMALES = 40;
+    static final double VALOR_HORA = 15000;
+    static final double VALOR_HORA_EXTRA = 20000;
+
+    public static void main(String[] args) {
+        // Una semana tiene 168 horas (24 x 7), por eso ese es el máximo.
+        double horas = pedirNumero("¿Cuántas horas trabajó en total esta semana?", 0, 168);
+
+        JOptionPane.showMessageDialog(null,
+                String.format("Esta semana ganó $%,.0f", calcularSalario(horas)));
+    }
+
+    static double calcularSalario(double horas) {
+        if (horas <= HORAS_NORMALES) {
+            return horas * VALOR_HORA;
+        }
+        double horasExtra = horas - HORAS_NORMALES;
+        return HORAS_NORMALES * VALOR_HORA + horasExtra * VALOR_HORA_EXTRA;
+    }
+
+    // Pide un número y vuelve a preguntar si lo que escriben no sirve.
+    // Acepta coma o punto para los decimales. Si cancelan, el programa termina.
+    static double pedirNumero(String mensaje, double minimo, double maximo) {
+        while (true) {
+            String texto = JOptionPane.showInputDialog(mensaje);
+            if (texto == null) {
+                System.exit(0);
+            }
+            try {
+                double numero = Double.parseDouble(texto.trim().replace(',', '.'));
+                if (numero >= minimo && numero <= maximo) {
+                    return numero;
+                }
+            } catch (NumberFormatException e) {
+                // No era un número: se muestra el aviso de abajo y se pregunta otra vez.
+            }
+            JOptionPane.showMessageDialog(null, "Escriba las horas con un número entre 0 y 168.");
+        }
     }
 }
